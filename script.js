@@ -36,6 +36,23 @@ if ("IntersectionObserver" in window) {
     });
 }
 
+// Memutar footage drone saat terlihat dan menghentikannya saat digulir pergi.
+const footageDrone = document.getElementById("footage-drone");
+if (footageDrone && "IntersectionObserver" in window) {
+  const previewSrc = footageDrone.src;
+  const autoplaySrc = new URL(previewSrc);
+  autoplaySrc.searchParams.set("autoplay", "1");
+  autoplaySrc.searchParams.set("mute", "1");
+  let sedangDiputar = false;
+
+  const pengamatFootage = new IntersectionObserver(([item]) => {
+    if (item.isIntersecting === sedangDiputar) return;
+    sedangDiputar = item.isIntersecting;
+    footageDrone.src = sedangDiputar ? autoplaySrc.toString() : previewSrc;
+  }, { threshold: 0.5 });
+  pengamatFootage.observe(footageDrone);
+}
+
 // Menandai menu sesuai bagian yang sedang dibaca.
 const menu = document.querySelectorAll("nav a");
 function tandaiMenu() {
