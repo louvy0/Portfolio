@@ -1,5 +1,22 @@
 ---
 import "../styles/style.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Miftahul Huda | Network Engineer",
+  description = "Portofolio Miftahul Huda, Network Engineer dan Sarjana Informatika.",
+} = Astro.props;
+
+const canonicalUrl = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site)
+  : undefined;
+const ogImageUrl = Astro.site
+  ? new URL("/assets/foto.jpg", Astro.site)
+  : undefined;
 ---
 
 <!doctype html>
@@ -7,12 +24,19 @@ import "../styles/style.css";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Miftahul Huda | Network Engineer</title>
-    <meta
-      name="description"
-      content="Portofolio Miftahul Huda, Network Engineer dan Sarjana Informatika."
-    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"

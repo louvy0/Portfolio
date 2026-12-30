@@ -4,17 +4,19 @@ const paket = document.getElementById("paket");
 const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
 const DURASI = 14000; // milidetik untuk satu kali jalan
 
-function gerak(waktu) {
-  if (!kurangiGerak.matches) {
-    const posisi = ((waktu % DURASI) / DURASI) * rute.getTotalLength();
-    const titik = rute.getPointAtLength(posisi);
-    paket.setAttribute("cx", titik.x);
-    paket.setAttribute("cy", titik.y);
+if (rute && paket) {
+  function gerak(waktu) {
+    if (!kurangiGerak.matches) {
+      const posisi = ((waktu % DURASI) / DURASI) * rute.getTotalLength();
+      const titik = rute.getPointAtLength(posisi);
+      paket.setAttribute("cx", titik.x);
+      paket.setAttribute("cy", titik.y);
+    }
+    requestAnimationFrame(gerak);
   }
+
   requestAnimationFrame(gerak);
 }
-
-requestAnimationFrame(gerak);
 
 // Memunculkan konten secara halus saat digulir.
 if ("IntersectionObserver" in window) {
@@ -66,37 +68,39 @@ function tandaiMenu() {
   );
 }
 window.addEventListener("scroll", tandaiMenu, { passive: true });
+tandaiMenu();
 
 if (!kurangiGerak.matches) {
   // Parallax ringan pada topologi.
   const topologi = document.querySelector(".hero svg");
-  window.addEventListener(
-    "scroll",
-    () => {
-      topologi.style.setProperty(
-        "--geser",
-        Math.min(window.scrollY * 0.12, 60) + "px",
-      );
-    },
-    { passive: true },
-  );
+  if (topologi) {
+    window.addEventListener(
+      "scroll",
+      () => {
+        topologi.style.setProperty(
+          "--geser",
+          Math.min(window.scrollY * 0.12, 60) + "px",
+        );
+      },
+      { passive: true },
+    );
+  }
 
   // Teks peran yang berganti.
   const peran = document.querySelector(".role");
-  const daftarPeran = [
-    "Network Engineer",
-    "IT Support",
-  ];
-  let urutan = 0;
-  peran.textContent = daftarPeran[0];
-  setInterval(() => {
-    peran.classList.add("ganti");
-    setTimeout(() => {
-      urutan = (urutan + 1) % daftarPeran.length;
-      peran.textContent = daftarPeran[urutan];
-      peran.classList.remove("ganti");
-    }, 350);
-  }, 2800);
+  if (peran) {
+    const daftarPeran = ["Network Engineer", "IT Support"];
+    let urutan = 0;
+    peran.textContent = daftarPeran[0];
+    setInterval(() => {
+      peran.classList.add("ganti");
+      setTimeout(() => {
+        urutan = (urutan + 1) % daftarPeran.length;
+        peran.textContent = daftarPeran[urutan];
+        peran.classList.remove("ganti");
+      }, 350);
+    }, 2800);
+  }
 
   // Kartu proyek miring 3D mengikuti kursor (mouse saja).
   if (window.matchMedia("(hover: hover)").matches) {
