@@ -148,17 +148,22 @@ nav a.aktif {
 .hero-globe {
   position: absolute;
   top: 50%;
-  left: 46%;
+  right: clamp(0px, 1.5vw, 28px);
   z-index: 1;
-  width: clamp(560px, 112vh, 960px);
+  width: min(86vh, 860px);
   aspect-ratio: 1;
   transform: translateY(-50%);
   isolation: isolate;
   pointer-events: none;
 }
-@media (min-width: 1300px) {
+@media (min-width: 900px) and (max-width: 1799px) {
   .hero-globe {
-    left: 48%;
+    width: min(86vh, 42vw);
+  }
+}
+@media (min-width: 900px) and (max-width: 1199px) {
+  .hero-copy {
+    max-width: 27rem;
   }
 }
 .hero-globe::before {

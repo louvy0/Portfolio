@@ -21,6 +21,30 @@ if (header) {
   }
 }
 
+// Teks hero memudar halus saat halaman mulai digulir.
+const heroCopy = document.querySelector(".hero-copy");
+const heroSection = document.querySelector(".hero");
+if (heroCopy && heroSection) {
+  const aturHeroCopy = () => {
+    if (kurangiGerak.matches) {
+      heroCopy.style.opacity = "";
+      heroCopy.style.transform = "";
+      heroCopy.style.pointerEvents = "";
+      return;
+    }
+    const selesai = Math.max(1, heroSection.offsetHeight * 0.48);
+    const progres = Math.min(1, Math.max(0, window.scrollY / selesai));
+    const halus = progres * progres * (3 - 2 * progres);
+    heroCopy.style.opacity = (1 - halus).toFixed(3);
+    heroCopy.style.transform = `translateY(${(-halus * 32).toFixed(1)}px)`;
+    heroCopy.style.pointerEvents = halus > 0.85 ? "none" : "";
+  };
+  window.addEventListener("scroll", aturHeroCopy, { passive: true });
+  window.addEventListener("resize", aturHeroCopy);
+  kurangiGerak.addEventListener("change", aturHeroCopy);
+  aturHeroCopy();
+}
+
 // Memunculkan konten secara halus saat digulir.
 if ("IntersectionObserver" in window) {
   const pengamat = new IntersectionObserver((daftar) => {
