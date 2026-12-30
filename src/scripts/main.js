@@ -5,6 +5,22 @@ const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
 // Globe jaringan di hero.
 initGlobe();
 
+// Sesuaikan tinggi hero dengan tinggi header (yang bisa berubah saat menu membungkus).
+const header = document.querySelector("header");
+if (header) {
+  const aturTinggiHeader = () => {
+    document.documentElement.style.setProperty(
+      "--header-h",
+      `${header.offsetHeight}px`,
+    );
+  };
+  aturTinggiHeader();
+  window.addEventListener("resize", aturTinggiHeader);
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(aturTinggiHeader).observe(header);
+  }
+}
+
 // Memunculkan konten secara halus saat digulir.
 if ("IntersectionObserver" in window) {
   const pengamat = new IntersectionObserver((daftar) => {
