@@ -1,0 +1,72 @@
+---
+const ikonKode = "M8 7l-5 5 5 5M16 7l5 5-5 5";
+const ikonServer = "M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01";
+
+const proyek = [
+  {
+    judul: "Server Data Center DPUPR Kota Samarinda",
+    deskripsi:
+      "Membangun server internal untuk penyimpanan data dinas, dengan layanan pengelolaan berkas seperti Google Drive.",
+    teknologi: "Proxmox, jaringan, file manager",
+    ikon: ikonServer,
+  },
+  {
+    judul: "Klasifikasi Jenis Rambut",
+    deskripsi:
+      "Aplikasi mobile dengan machine learning untuk membedakan jenis rambut, seperti lurus dan keriting.",
+    teknologi: "Aplikasi mobile, machine learning",
+    ikon: ikonKode,
+  },
+  {
+    judul: "Penyortir Foto Blur",
+    deskripsi:
+      "Aplikasi web dengan machine learning untuk memisahkan foto blur dan foto fokus.",
+    teknologi: "Web, machine learning",
+    ikon: ikonKode,
+  },
+  {
+    judul: "Pengembangan Website",
+    deskripsi:
+      "Membuat website menggunakan framework, dari awal sampai selesai.",
+    teknologi: "Web framework",
+    ikon: ikonKode,
+  },
+  {
+    judul: "Footage Drone",
+    deskripsi: "Panorama Pedesaan dengan sawah.",
+    teknologi: "Drone",
+    embed: "https://drive.google.com/file/d/107svqBRLmhrp7hQpECHsa0QIkPmI7N8S/preview",
+    judulEmbed: "Footage drone: panorama sawah dan Batu Dinding",
+  },
+];
+---
+
+<section id="proyek">
+  <h2>Proyek</h2>
+  <div class="grid">
+    {
+      proyek.map((item) => (
+        <article class={item.embed ? "lebar" : undefined}>
+          {item.embed ? (
+            <iframe
+              id="footage-drone"
+              class="gambar"
+              src={item.embed}
+              title={item.judulEmbed}
+              loading="lazy"
+              allow="autoplay; fullscreen"
+              allowfullscreen
+            />
+          ) : (
+            <svg class="ikon besar" viewBox="0 0 24 24" aria-hidden="true">
+              <path d={item.ikon} />
+            </svg>
+          )}
+          <h3>{item.judul}</h3>
+          <p>{item.deskripsi}</p>
+          <p>{item.teknologi}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>

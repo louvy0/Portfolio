@@ -1,0 +1,46 @@
+---
+const kontak = [
+  {
+    label: "Email",
+    ikon: "M3 5h18v14H3zM3 6l9 7 9-7",
+    teks: "miftahulh654@gmail.com",
+    href: "https://mail.google.com/mail/?view=cm&fs=1&to=miftahulh654@gmail.com",
+    eksternal: true,
+  },
+  {
+    label: "LinkedIn",
+    ikon:
+      "M10 14l4-4M9 7l2-3a4 4 0 016 6l-3 2M15 17l-2 3a4 4 0 01-6-6l3-2",
+    teks: "linkedin.com/in/miftahulhuda3105",
+    href: "https://www.linkedin.com/in/miftahulhuda3105",
+    eksternal: true,
+  },
+];
+---
+
+<section id="kontak">
+  <h2>Kontak</h2>
+  <dl>
+    {
+      kontak.map((item) => (
+        <>
+          <dt>
+            <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d={item.ikon} />
+            </svg>
+            {item.label}
+          </dt>
+          <dd>
+            <a
+              href={item.href}
+              target={item.eksternal ? "_blank" : undefined}
+              rel={item.eksternal ? "noopener" : undefined}
+            >
+              {item.teks}
+            </a>
+          </dd>
+        </>
+      ))
+    }
+  </dl>
+</section>

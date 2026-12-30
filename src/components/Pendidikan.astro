@@ -1,0 +1,73 @@
+---
+const pendidikan = [
+  {
+    judul: "S1 Informatika",
+    keterangan: "Universitas Mulawarman, IPK 3,54/4,00",
+  },
+  {
+    judul: "Teknik Komputer dan Jaringan",
+    keterangan: "SMK Negeri 7 Samarinda",
+  },
+];
+
+const sertifikasi = [
+  {
+    judul: "TOEFL Equivalent: 480",
+    keterangan: "Balai Bahasa Universitas Mulawarman, November 2026",
+  },
+  {
+    judul: "MTCNA",
+    keterangan: "MikroTik, 2022. Masa berlaku berakhir 2025",
+  },
+  {
+    judul: "Linux+",
+    keterangan: "CompTIA, 2022. Masa berlaku berakhir 2025",
+  },
+  {
+    judul: "IT Essentials",
+    keterangan: "Cisco Networking Academy, 2022. Penyelesaian kursus",
+  },
+];
+---
+
+<section id="pendidikan">
+  <h2>Pendidikan dan Sertifikasi</h2>
+  <div class="dua">
+    <div>
+      <h3>
+        <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 9l10-5 10 5-10 5zM6 11v6c3 3 9 3 12 0v-6" />
+        </svg>Pendidikan
+      </h3>
+      <ul class="baris">
+        {
+          pendidikan.map((item) => (
+            <li>
+              <strong>{item.judul}</strong>
+              <span>{item.keterangan}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div>
+      <h3>
+        <svg class="ikon" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M12 3a6 6 0 100 12 6 6 0 100-12M9 14l-2 7 5-3 5 3-2-7"
+          />
+        </svg>Sertifikasi
+      </h3>
+      <ul class="baris">
+        {
+          sertifikasi.map((item) => (
+            <li>
+              <strong>{item.judul}</strong>
+              <span>{item.keterangan}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,6 +1,10 @@
+FROM node:24-alpine AS build
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
 FROM nginx:alpine
-
-COPY index.html script.js style.css /usr/share/nginx/html/
-COPY assets/ /usr/share/nginx/html/assets/
-
+COPY --from=build /app/dist/ /usr/share/nginx/html/
 EXPOSE 80

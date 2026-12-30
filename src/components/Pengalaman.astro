@@ -1,0 +1,54 @@
+---
+const pengalaman = [
+  {
+    periode: "Jan 2024 – Des 2025",
+    jabatan: "IT Network Engineer",
+    tempat: "Dinas Pekerjaan Umum dan Penataan Ruang Kota Samarinda",
+    poin: [
+      "Instalasi dan penataan kabel LAN kantor",
+      "Membangun dan mengelola server data center berbasis Proxmox",
+      "Troubleshooting jaringan dan pemeliharaan sistem",
+      "Dokumentasi kegiatan dinas menggunakan drone",
+    ],
+  },
+  {
+    periode: "Des 2024 – Nov 2025",
+    jabatan: "Staf Ekonomi Kreatif",
+    tempat: "BEM KM Universitas Mulawarman",
+    poin: [
+      "Ketua panitia Workshop Ekonomi Kreatif bertema Training Digital Marketing",
+    ],
+  },
+  {
+    periode: "Des 2023 – Des 2024",
+    jabatan: "Kepala Departemen Kaderisasi dan PSDM",
+    tempat: "Association of Informatics Universitas Mulawarman",
+    poin: [
+      "Menjalankan 6 program kerja bersama mahasiswa dan pihak universitas",
+      "Mengawasi kinerja 10 staf dari persiapan hingga acara selesai",
+    ],
+  },
+];
+---
+
+<section id="pengalaman">
+  <h2>Pengalaman</h2>
+  <div>
+    {
+      pengalaman.map((item) => (
+        <div class="waktu">
+          <p class="tgl">{item.periode}</p>
+          <div>
+            <h3>{item.jabatan}</h3>
+            <p class="tempat">{item.tempat}</p>
+            <ul>
+              {item.poin.map((poin) => (
+                <li>{poin}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>

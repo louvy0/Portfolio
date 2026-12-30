@@ -4,3 +4,8 @@
 Dockerfile
 README*
 *.log
+node_modules
+dist
+.astro
+.vscode
+AGENTS.md
