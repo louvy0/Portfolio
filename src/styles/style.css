@@ -121,21 +121,10 @@ nav a.aktif {
 
 /* Hero */
 .globe-span {
+  --globe-size: min(127svh, 1250px, 63vw);
   --hero-pad: max(1.25rem, calc((100vw - 1000px) / 2));
-  --copy-end: calc(var(--hero-pad) + 34rem);
-  --globe-size: min(
-    calc(100vw - var(--copy-end) - 3rem),
-    118svh,
-    900px
-  );
   position: relative;
   clip-path: inset(0 -100vw 0 -100vw);
-}
-
-@media (min-width: 900px) and (max-width: 1199px) {
-  .globe-span {
-    --copy-end: calc(var(--hero-pad) + 27rem);
-  }
 }
 
 .globe-span > section {
@@ -168,10 +157,8 @@ nav a.aktif {
 }
 .hero-globe {
   position: absolute;
-  top: calc(
-    (100svh - var(--header-h, 4.5rem)) * 0.66 - var(--globe-size) * 0.5
-  );
-  right: calc(var(--globe-size) * -0.04);
+  top: 8svh;
+  right: calc(var(--globe-size) * -0.285);
   z-index: 1;
   width: var(--globe-size);
   aspect-ratio: 1;
