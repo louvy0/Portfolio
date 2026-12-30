@@ -120,10 +120,20 @@ nav a.aktif {
 }
 
 /* Hero */
+.globe-span {
+  --globe-size: min(56vw, 132svh, 1100px);
+  position: relative;
+  clip-path: inset(0 -100vw 0 -100vw);
+}
+
+.globe-span > section {
+  position: relative;
+  z-index: 2;
+}
+
 .hero {
   --globe-line: 20 33 61;
   --globe-accent: 31 94 255;
-  position: relative;
   display: grid;
   align-items: center;
   width: 100vw;
@@ -132,7 +142,6 @@ nav a.aktif {
   min-height: calc(100vh - 4.5rem);
   min-height: calc(100svh - var(--header-h, 4.5rem));
   padding-block: 72px 64px;
-  overflow: clip;
 }
 @media (prefers-color-scheme: dark) {
   .hero {
@@ -147,19 +156,15 @@ nav a.aktif {
 }
 .hero-globe {
   position: absolute;
-  top: 50%;
-  right: clamp(0px, 1.5vw, 28px);
+  top: calc(
+    (100svh - var(--header-h, 4.5rem)) * 0.7 - var(--globe-size) * 0.5
+  );
+  right: calc(var(--globe-size) * -0.25);
   z-index: 1;
-  width: min(86vh, 860px);
+  width: var(--globe-size);
   aspect-ratio: 1;
-  transform: translateY(-50%);
   isolation: isolate;
   pointer-events: none;
-}
-@media (min-width: 900px) and (max-width: 1799px) {
-  .hero-globe {
-    width: min(86vh, 42vw);
-  }
 }
 @media (min-width: 900px) and (max-width: 1199px) {
   .hero-copy {
@@ -455,8 +460,7 @@ footer {
   .hero-globe {
     position: relative;
     top: auto;
-    left: auto;
-    transform: none;
+    right: auto;
     justify-self: center;
     width: min(100%, 460px);
   }
