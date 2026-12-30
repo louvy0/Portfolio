@@ -1,22 +1,9 @@
-// Menggerakkan satu titik data di sepanjang rute topologi.
-const rute = document.getElementById("rute");
-const paket = document.getElementById("paket");
+import { initGlobe } from "./globe.js";
+
 const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
-const DURASI = 14000; // milidetik untuk satu kali jalan
 
-if (rute && paket) {
-  function gerak(waktu) {
-    if (!kurangiGerak.matches) {
-      const posisi = ((waktu % DURASI) / DURASI) * rute.getTotalLength();
-      const titik = rute.getPointAtLength(posisi);
-      paket.setAttribute("cx", titik.x);
-      paket.setAttribute("cy", titik.y);
-    }
-    requestAnimationFrame(gerak);
-  }
-
-  requestAnimationFrame(gerak);
-}
+// Globe jaringan di hero.
+initGlobe();
 
 // Memunculkan konten secara halus saat digulir.
 if ("IntersectionObserver" in window) {
@@ -71,21 +58,6 @@ window.addEventListener("scroll", tandaiMenu, { passive: true });
 tandaiMenu();
 
 if (!kurangiGerak.matches) {
-  // Parallax ringan pada topologi.
-  const topologi = document.querySelector(".hero svg");
-  if (topologi) {
-    window.addEventListener(
-      "scroll",
-      () => {
-        topologi.style.setProperty(
-          "--geser",
-          Math.min(window.scrollY * 0.12, 60) + "px",
-        );
-      },
-      { passive: true },
-    );
-  }
-
   // Teks peran yang berganti.
   const peran = document.querySelector(".role");
   if (peran) {

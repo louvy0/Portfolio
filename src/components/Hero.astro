@@ -1,5 +1,5 @@
 <div id="hero" class="hero">
-  <div>
+  <div class="hero-copy">
     <h1>Miftahul Huda</h1>
     <p class="role">Network Engineer dan Sarjana Informatika</p>
     <p>
@@ -9,31 +9,13 @@
     <div class="tombol">
       <a class="button" href="#proyek">Lihat Proyek</a>
       <a class="button garis" href="#kontak">Hubungi Saya</a>
+      <a class="button garis" href="CV-Miftahul-Huda.pdf" download>Unduh CV</a>
     </div>
   </div>
-  <svg
-    viewBox="0 0 400 260"
-    role="img"
-    aria-label="Ilustrasi topologi jaringan dengan enam titik terhubung"
-  >
-    <path
-      class="link"
-      pathLength="1"
-      d="M40 190L120 100L220 40H340L310 150H180L120 100M340 40L310 150"
-    />
-    <path
-      id="rute"
-      d="M40 190L120 100L220 40H340L310 150H180L120 100L40 190"
-      fill="none"
-    />
-    <g class="node">
-      <circle cx="40" cy="190" r="10" />
-      <circle cx="120" cy="100" r="10" />
-      <circle cx="220" cy="40" r="10" />
-      <circle cx="340" cy="40" r="10" />
-      <circle cx="310" cy="150" r="10" />
-      <circle cx="180" cy="150" r="10" />
-    </g>
-    <circle id="paket" r="6" cx="40" cy="190" />
-  </svg>
+  <div id="hero-globe" class="hero-globe" aria-hidden="true">
+    <canvas id="globe-canvas" class="globe-canvas"></canvas>
+    <span class="globe-token globe-token--mikrotik">MikroTik</span>
+    <span class="globe-token globe-token--proxmox">Proxmox</span>
+    <span class="globe-token globe-token--linux">Linux</span>
+  </div>
 </div>
