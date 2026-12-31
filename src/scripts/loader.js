@@ -42,7 +42,8 @@ export function initLoader() {
 
   const tampilkan = (n) => {
     if (!hitung) return;
-    hitung.textContent = String(Math.round(n)).padStart(3, "0");
+    const bulat = Math.max(0, Math.min(100, Math.round(n)));
+    hitung.textContent = String(bulat).padStart(3, "0");
   };
 
   if (document.fonts?.ready) {
@@ -72,7 +73,10 @@ export function initLoader() {
     if (selesai) return;
 
     if (fase === "naik") {
-      const progres = Math.min(1, (sekarang - mulai) / DURASI_NAIK);
+      const progres = Math.max(
+        0,
+        Math.min(1, (sekarang - mulai) / DURASI_NAIK),
+      );
       const halus = 1 - Math.pow(1 - progres, 2.2);
       nilai = halus * 93;
       tampilkan(nilai);
@@ -83,9 +87,9 @@ export function initLoader() {
         nilaiAwalTuntas = nilai;
       }
     } else {
-      const progres = Math.min(
-        1,
-        (sekarang - mulaiTuntas) / DURASI_TUNTAS,
+      const progres = Math.max(
+        0,
+        Math.min(1, (sekarang - mulaiTuntas) / DURASI_TUNTAS),
       );
       const halus = 1 - Math.pow(1 - progres, 3);
       nilai = nilaiAwalTuntas + (100 - nilaiAwalTuntas) * halus;

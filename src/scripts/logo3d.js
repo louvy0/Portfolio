@@ -324,7 +324,10 @@ export function initLogo3D(canvas, { interaktif = true } = {}) {
     if (!berjalan) return;
     idFrame = requestAnimationFrame(gambar);
 
-    const dt = Math.min(0.05, (sekarang - waktuTerakhir) / 1000 || 0);
+    const dt = Math.min(
+      0.05,
+      Math.max(0, (sekarang - waktuTerakhir) / 1000) || 0,
+    );
     waktuTerakhir = sekarang;
     waktu += dt;
 
