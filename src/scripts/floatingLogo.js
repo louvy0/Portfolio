@@ -1,146 +1,221 @@
 import { initLogo3D } from "./logo3d.js";
 
-// Logo 3D berada di header saat halaman di atas, lalu meluncur ke pojok kanan
-// bawah mengikuti posisi scroll dengan gerak pegas yang halus.
+// Satu kanvas logo 3D dipakai untuk seluruh perjalanan: tengah loading screen,
+// header, lalu pojok kanan bawah. Perpindahan memakai lintasan melengkung dengan
+// easing lembut agar tidak ada lompatan atau crossfade yang terlihat.
+const DURASI_PINDAH = 1150;
+const AMBANG_BAWAH = 0.22;
+
+function batasi(nilai, min, maks) {
+  return Math.max(min, Math.min(maks, nilai));
+}
+
+function easingHalus(t) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
+
 export function initFloatingLogo() {
   const host = document.getElementById("floating-logo");
   const canvas = document.getElementById("floating-logo-canvas");
   const jangkar = document.getElementById("brand-logo");
-  if (!host || !canvas || !jangkar) return;
+  const jangkarLoader = document.getElementById("loader-logo-anchor");
+  const header = document.querySelector("header");
+  if (!host || !canvas || !jangkar) return null;
 
   initLogo3D(canvas, { interaktif: true });
   const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  let docked = false;
+  let mode = "header"; // "loader" | "header" | "dock"
+  let siapTampil = false;
   let idAnim = 0;
   let idScroll = 0;
   let idResize = 0;
-  let waktuTerakhir = 0;
-  let belumDitempatkan = true;
 
+  // Keadaan yang sedang digambar di layar.
   const keadaan = { x: -999, y: 0, s: 0.3 };
-  const target = { x: -999, y: 0, s: 0.3 };
-  const kecepatan = { x: 0, y: 0, s: 0 };
+  // Lintasan aktif: dari keadaan awal menuju target mode.
+  let anim = null;
 
-  const ambang = () => Math.max(140, window.innerHeight * 0.22);
-
-  function aturKelas(keadaanDocked) {
-    docked = keadaanDocked;
-    host.classList.toggle("docked", docked);
-    host.setAttribute("aria-hidden", docked ? "false" : "true");
-    host.tabIndex = docked ? 0 : -1;
+  function ukuranDasar() {
+    // Ukuran layout host tetap (tidak terpengaruh transform), jadi kanvas selalu
+    // dirender pada resolusi yang sama dan hanya diskalakan secara visual.
+    return { w: host.offsetWidth || 230, h: host.offsetHeight || 170 };
   }
 
-  function hitungTarget() {
-    const lebar = host.offsetWidth;
-    const tinggi = host.offsetHeight;
-    if (!lebar || !tinggi) return false;
+  function ambang() {
+    return Math.max(140, window.innerHeight * AMBANG_BAWAH);
+  }
 
-    if (docked) {
+  function targetMode(m) {
+    const { w, h } = ukuranDasar();
+
+    if (m === "loader") {
+      const kotak = jangkarLoader?.getBoundingClientRect();
+      if (kotak && kotak.width > 0 && kotak.height > 0) {
+        const s = kotak.width / w;
+        return {
+          x: kotak.left + (kotak.width - w * s) / 2,
+          y: kotak.top + (kotak.height - h * s) / 2,
+          s,
+        };
+      }
+      const lebar = batasi(window.innerWidth * 0.18, 150, 230);
+      const s = lebar / w;
+      return {
+        x: window.innerWidth / 2 - (w * s) / 2,
+        y: window.innerHeight / 2 - (h * s) / 2,
+        s,
+      };
+    }
+
+    if (m === "dock") {
       const layar = document.documentElement.clientWidth || window.innerWidth;
       const tepi = Math.max(16, Math.min(28, layar * 0.016));
-      target.s = 1;
-      target.x = layar - lebar - tepi;
-      target.y = window.innerHeight - tinggi - tepi;
-    } else {
-      const kotak = jangkar.getBoundingClientRect();
-      if (!kotak.width) return false;
-      target.s = kotak.width / lebar;
-      target.x = kotak.left;
-      target.y = kotak.top + (kotak.height - tinggi * target.s) / 2;
+      const lebar = batasi(layar * 0.09, 104, 148);
+      const s = lebar / w;
+      return {
+        x: layar - w * s - tepi,
+        y: window.innerHeight - h * s - tepi,
+        s,
+      };
     }
-    return true;
+
+    const kotak = jangkar.getBoundingClientRect();
+    if (!kotak.width || !kotak.height) return null;
+    const s = kotak.width / w;
+    return {
+      x: kotak.left + (kotak.width - w * s) / 2,
+      y: kotak.top + (kotak.height - h * s) / 2,
+      s,
+    };
   }
 
-  function terapkan() {
-    host.style.transform = `translate3d(${keadaan.x.toFixed(2)}px, ${keadaan.y.toFixed(2)}px, 0) scale(${keadaan.s.toFixed(4)})`;
+  function terapkan(pos = keadaan) {
+    host.style.transform = `translate3d(${pos.x.toFixed(2)}px, ${pos.y.toFixed(2)}px, 0) scale(${pos.s.toFixed(4)})`;
   }
 
-  function sudahTenang() {
-    return (
-      Math.abs(target.x - keadaan.x) < 0.05 &&
-      Math.abs(target.y - keadaan.y) < 0.05 &&
-      Math.abs(target.s - keadaan.s) < 0.0005 &&
-      Math.abs(kecepatan.x) < 0.05 &&
-      Math.abs(kecepatan.y) < 0.05 &&
-      Math.abs(kecepatan.s) < 0.005
-    );
+  function posisiPada(sekarang) {
+    if (!anim) return { ...keadaan };
+    const t = batasi((sekarang - anim.mulai) / anim.durasi, 0, 1);
+    const e = easingHalus(t);
+
+    const dx = anim.ke.x - anim.dari.x;
+    const dy = anim.ke.y - anim.dari.y;
+    const panjang = Math.hypot(dx, dy) || 1;
+    // Sedikit lengkung ke sisi kiri arah gerak supaya lintasannya terasa
+    // mengambang, bukan garis lurus kaku.
+    const nx = -dy / panjang;
+    const ny = dx / panjang;
+    const lengkung = anim.lengkung * Math.sin(Math.PI * e) * panjang;
+
+    return {
+      x: anim.dari.x + dx * e + nx * lengkung,
+      y: anim.dari.y + dy * e + ny * lengkung,
+      s:
+        anim.dari.s +
+        (anim.ke.s - anim.dari.s) * e +
+        Math.sin(Math.PI * e) * anim.angkat,
+    };
   }
 
   function langkah(sekarang) {
     idAnim = 0;
-    const dt = Math.min(0.25, Math.max(0.001, (sekarang - waktuTerakhir) / 1000));
-    waktuTerakhir = sekarang;
+    if (!anim) return;
 
-    // Pegas dengan redaman hampir kritis: mulai dan berhenti lembut, tanpa
-    // pantulan, dan arahnya bisa berubah di tengah jalan saat scroll dibalik.
-    const k = 130;
-    const redam = 2 * Math.sqrt(k) * 0.95;
-    let sisa = dt;
-    while (sisa > 0.0001) {
-      const h = Math.min(sisa, 1 / 120);
-      sisa -= h;
+    const t = batasi((sekarang - anim.mulai) / anim.durasi, 0, 1);
+    const pos = posisiPada(sekarang);
+    keadaan.x = pos.x;
+    keadaan.y = pos.y;
+    keadaan.s = pos.s;
+    terapkan();
 
-      const ax = (target.x - keadaan.x) * k - kecepatan.x * redam;
-      const ay = (target.y - keadaan.y) * k - kecepatan.y * redam;
-      const as = (target.s - keadaan.s) * k - kecepatan.s * redam;
-
-      kecepatan.x += ax * h;
-      kecepatan.y += ay * h;
-      kecepatan.s += as * h;
-
-      keadaan.x += kecepatan.x * h;
-      keadaan.y += kecepatan.y * h;
-      keadaan.s += kecepatan.s * h;
-    }
-
-    if (sudahTenang()) {
-      keadaan.x = target.x;
-      keadaan.y = target.y;
-      keadaan.s = target.s;
-      kecepatan.x = 0;
-      kecepatan.y = 0;
-      kecepatan.s = 0;
+    if (t >= 1) {
+      keadaan.x = anim.ke.x;
+      keadaan.y = anim.ke.y;
+      keadaan.s = anim.ke.s;
+      anim = null;
       terapkan();
       return;
     }
 
-    terapkan();
     idAnim = requestAnimationFrame(langkah);
   }
 
-  function mulaiAnimasi() {
-    if (idAnim || kurangiGerak.matches) return;
-    waktuTerakhir = performance.now();
-    idAnim = requestAnimationFrame(langkah);
+  function aturMode(m, { animasi = true, durasi = DURASI_PINDAH } = {}) {
+    if (!m) return;
+    const target = targetMode(m);
+    if (!target) return;
+
+    mode = m;
+    const harusDocked = m === "dock";
+    host.classList.toggle("docked", harusDocked);
+    host.setAttribute("aria-hidden", harusDocked ? "false" : "true");
+    host.tabIndex = harusDocked ? 0 : -1;
+    if (header) header.classList.toggle("logo-lepas", harusDocked);
+
+    if (!animasi || kurangiGerak.matches || !siapTampil) {
+      if (idAnim) cancelAnimationFrame(idAnim);
+      idAnim = 0;
+      anim = null;
+      keadaan.x = target.x;
+      keadaan.y = target.y;
+      keadaan.s = target.s;
+      terapkan();
+      return;
+    }
+
+    const sekarang = performance.now();
+    const dari = anim ? posisiPada(sekarang) : { ...keadaan };
+    const jarak = Math.hypot(target.x - dari.x, target.y - dari.y);
+    if (jarak < 0.5 && Math.abs(target.s - dari.s) < 0.0005) {
+      keadaan.x = target.x;
+      keadaan.y = target.y;
+      keadaan.s = target.s;
+      anim = null;
+      terapkan();
+      return;
+    }
+
+    anim = {
+      dari,
+      ke: target,
+      mulai: sekarang,
+      durasi,
+      lengkung: jarak > 80 ? 0.06 : 0,
+      // Sedikit angkatan skala di tengah lintasan supaya logo terasa mengambang
+      // dan tidak mengecil/membesar secara kaku.
+      angkat: 0.08 * Math.max(dari.s, target.s),
+    };
+    if (!idAnim) idAnim = requestAnimationFrame(langkah);
   }
 
   function perbarui(animasi = true) {
-    const harusDocked = window.scrollY > ambang();
-    if (harusDocked !== docked) aturKelas(harusDocked);
-    if (!hitungTarget()) return;
-
-    if (!animasi || kurangiGerak.matches || belumDitempatkan) {
-      if (idAnim) {
-        cancelAnimationFrame(idAnim);
-        idAnim = 0;
-      }
-      keadaan.x = target.x;
-      keadaan.y = target.y;
-      keadaan.s = target.s;
-      kecepatan.x = 0;
-      kecepatan.y = 0;
-      kecepatan.s = 0;
-      belumDitempatkan = false;
-      terapkan();
-      return;
-    }
-
-    mulaiAnimasi();
+    if (mode === "loader") return;
+    const ingin = window.scrollY > ambang() ? "dock" : "header";
+    if (ingin !== mode) aturMode(ingin, { animasi });
   }
 
-  aturKelas(window.scrollY > ambang());
-  perbarui(false);
+  function lepasLoader(durasi = DURASI_PINDAH) {
+    if (mode !== "loader") return;
+    const tujuan = window.scrollY > ambang() ? "dock" : "header";
+    aturMode(tujuan, { animasi: true, durasi });
+  }
+
+  // Tentukan posisi awal sebelum logo ditampilkan.
+  const loaderAktif =
+    !kurangiGerak.matches &&
+    document.documentElement.classList.contains("memuat") &&
+    !!jangkarLoader;
+  aturMode(
+    loaderAktif
+      ? "loader"
+      : window.scrollY > ambang()
+        ? "dock"
+        : "header",
+    { animasi: false },
+  );
+  siapTampil = true;
+  requestAnimationFrame(() => host.classList.add("tampil"));
 
   window.addEventListener(
     "scroll",
@@ -154,24 +229,40 @@ export function initFloatingLogo() {
     { passive: true },
   );
 
-  const padaResize = () => {
+  window.addEventListener("resize", () => {
     if (idResize) cancelAnimationFrame(idResize);
     idResize = requestAnimationFrame(() => {
       idResize = 0;
-      perbarui(false);
+      aturMode(mode, { animasi: false });
     });
-  };
-  window.addEventListener("resize", padaResize);
+  });
 
   if ("ResizeObserver" in window) {
-    const pengamat = new ResizeObserver(() => perbarui(false));
+    const pengamat = new ResizeObserver(() => {
+      if (mode === "header" && !anim) {
+        aturMode("header", { animasi: false });
+      }
+    });
     pengamat.observe(jangkar);
-    pengamat.observe(host);
   }
 
-  document.fonts?.ready.then(() => perbarui(false));
-  window.addEventListener("load", () => perbarui(false));
+  document.fonts?.ready.then(() => {
+    if (mode !== "loader" && !anim) {
+      aturMode(mode, { animasi: false });
+    }
+  });
+  window.addEventListener("load", () => {
+    if (mode !== "loader" && !anim) {
+      aturMode(mode, { animasi: false });
+    }
+  });
 
-  // Saat pengguna memilih gerak dikurangi, posisi berpindah tanpa animasi.
-  kurangiGerak.addEventListener("change", () => perbarui(false));
+  kurangiGerak.addEventListener("change", () => {
+    aturMode(mode, { animasi: false });
+  });
+
+  return {
+    lepasLoader,
+    perbarui,
+  };
 }

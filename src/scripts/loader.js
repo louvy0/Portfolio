@@ -1,13 +1,14 @@
-import { initLogo3D } from "./logo3d.js";
-
 const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-export function initLoader() {
+export function initLoader(logo) {
   const loader = document.getElementById("page-loader");
-  if (!loader) return;
-
   const akar = document.documentElement;
-  const kanvas = document.getElementById("loader-logo");
+  if (!loader) {
+    akar.classList.remove("memuat");
+    akar.classList.add("siap");
+    return;
+  }
+
   const hitung = document.getElementById("loader-count");
 
   if (kurangiGerak.matches) {
@@ -19,17 +20,9 @@ export function initLoader() {
 
   akar.classList.add("memuat");
 
-  let logo = null;
-  if (kanvas) {
-    try {
-      logo = initLogo3D(kanvas, { interaktif: false });
-    } catch {
-      logo = null;
-    }
-  }
-
   const DURASI_NAIK = 1150;
   const DURASI_TUNTAS = 280;
+  const DURASI_TERBANG = 1150;
   const BATAS_TUNGGU_FONT = 900;
 
   let nilai = 0;
@@ -63,31 +56,15 @@ export function initLoader() {
     idFrame = 0;
     tampilkan(100);
 
-    // Terbangkan logo loader menuju posisi logo di header agar transisinya menyatu.
-    const logoLoader = loader.querySelector(".page-loader__logo");
-    const tujuan = document.getElementById("brand-logo");
-    if (logoLoader && tujuan) {
-      const asal = logoLoader.getBoundingClientRect();
-      const target = tujuan.getBoundingClientRect();
-      if (asal.width > 0 && target.width > 0) {
-        const dx = target.left + target.width / 2 - (asal.left + asal.width / 2);
-        const dy = target.top + target.height / 2 - (asal.top + asal.height / 2);
-        loader.style.setProperty("--fly-x", `${dx.toFixed(2)}px`);
-        loader.style.setProperty("--fly-y", `${dy.toFixed(2)}px`);
-        loader.style.setProperty(
-          "--fly-scale",
-          (target.width / asal.width).toFixed(4),
-        );
-      }
-    }
-
+    // Satu kanvas logo yang sama terbang dari tengah menuju tempatnya di header,
+    // jadi tidak ada logo ganda yang saling menimpa saat pergantian.
     akar.classList.remove("memuat");
     akar.classList.add("siap");
     loader.classList.add("selesai");
+    logo?.lepasLoader(DURASI_TERBANG);
     window.setTimeout(() => {
-      logo?.hancurkan();
       loader.remove();
-    }, 1150);
+    }, DURASI_TERBANG + 150);
   }
 
   // Jaring pengaman bila animasi CSS failsafe selesai lebih dulu.

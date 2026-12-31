@@ -3,11 +3,16 @@ import { initParticles } from "./particles.js";
 import { initLoader } from "./loader.js";
 import { initFloatingLogo } from "./floatingLogo.js";
 import { initFootage } from "./footage.js";
+import { initGaleri } from "./galeri.js";
 
 const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-// Loading screen sebelum halaman ditampilkan.
-initLoader();
+// Logo monogram 3D: satu kanvas yang sama dipakai dari loading screen, header,
+// lalu berpindah ke pojok kanan bawah saat halaman digulir.
+const logo = initFloatingLogo();
+
+// Loading screen sebelum halaman ditampilkan; logo terbang dari tengah ke header.
+initLoader(logo);
 
 // Globe jaringan di hero.
 initGlobe();
@@ -15,11 +20,11 @@ initGlobe();
 // Partikel debu halus di latar.
 initParticles();
 
-// Logo monogram 3D yang berputar dan berpindah ke pojok kanan saat digulir.
-initFloatingLogo();
-
 // Footage drone yang mengecil dan menyatu dengan judul saat digulir.
 initFootage();
+
+// Galeri fotografi & video dengan penampil layar penuh.
+initGaleri();
 
 // Sesuaikan tinggi hero dengan tinggi header (yang bisa berubah saat menu membungkus).
 const header = document.querySelector("header");
@@ -73,7 +78,7 @@ if ("IntersectionObserver" in window) {
   });
   document
     .querySelectorAll(
-      "section:not(#footage) h2, section:not(#footage) article, section:not(#footage) dl, section:not(#footage) h2 + div:not(.grid)",
+      "section:not(#footage) h2, section:not(#footage) article, section:not(#footage) dl, section:not(#footage) h2 + div:not(.grid), .media-kartu",
     )
     .forEach((el) => {
       el.classList.add("muncul");

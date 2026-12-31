@@ -8,15 +8,27 @@ Situs portofolio pribadi Miftahul Huda (Network Engineer & Sarjana Informatika),
 .github/workflows/deploy.yml   Workflow deploy otomatis ke GitHub Pages
 public/
   assets/foto.jpg              Foto profil yang sudah dioptimasi (1600×1067)
+  assets/media/                Sampul/ilustrasi untuk kartu galeri
   CNAME                        Konfigurasi custom domain GitHub Pages
   favicon.svg                  Ikon situs
 src/
-  components/                  Bagian halaman (Hero, Tentang, Pengalaman, Pendidikan, Proyek, Keahlian, Kontak)
+  components/                  Bagian halaman (Hero, Tentang, Pengalaman, Pendidikan, Proyek, Footage, Galeri, Keahlian, Kontak)
+  data/media.js                Daftar foto & video untuk bagian Galeri
   layouts/Layout.astro         Kerangka HTML, metadata SEO, dan navigasi
   pages/index.astro            Halaman utama
-  scripts/main.js              Animasi topologi, scroll reveal, nav aktif, dan efek 3D
-  styles/style.css             Gaya global dan tema terang/gelap otomatis
+  scripts/                     Animasi, globe, partikel, logo 3D, footage, dan galeri
+  styles/style.css             Gaya global dan tema navy gelap
 ```
+
+## Menambah Karya Fotografi & Video
+
+Bagian **Fotografi & Video** di beranda dibangun dari data di `src/data/media.js`.
+Untuk menambah karya baru, salin salah satu entri di file tersebut lalu sesuaikan:
+
+- **Foto** — letakkan file gambar di `public/assets/media/`, isi `foto` dengan path-nya (mis. `/assets/media/nama.jpg`), serta isi `judul`, `kategori`, `rasio`, dan `alt`.
+- **Video** — isi `poster` dengan gambar sampul, lalu pilih salah satu sumber: `embed` (tautan pratinjau Google Drive) atau `video` (file `.mp4`/`.webm` di `public/assets/media/`). Untuk video tegak, gunakan `rasio: "9 / 16"`.
+
+Kartu, saringan jenis, penampil layar penuh, dan navigasi panah akan menyesuaikan secara otomatis.
 
 ## Menjalankan Secara Lokal
 
