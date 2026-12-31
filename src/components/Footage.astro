@@ -1,32 +1,46 @@
 ---
 const footageUrl =
-  "https://drive.google.com/file/d/107svqBRLmhrp7hQpECHsa0QIkPmI7N8S/preview";
+  "https://drive.google.com/file/d/107svqBRLmhrp7hQpECHsa0QIkPmI7N8S/preview?autoplay=1&mute=1";
 ---
 
-<section id="footage">
-  <h2>Footage Drone</h2>
-  <div class="footage-showcase">
-    <div class="footage-media">
-      <iframe
-        id="footage-drone"
-        src={footageUrl}
-        title="Footage drone: panorama pedesaan dengan sawah"
-        loading="lazy"
-        allow="autoplay; fullscreen"
-        allowfullscreen
-      />
-    </div>
-    <div class="footage-copy">
-      <p class="kicker">Drone</p>
-      <h3>Panorama Pedesaan dengan Sawah</h3>
-      <p>
-        Rekaman udara yang memperlihatkan panorama pedesaan dengan hamparan
-        sawah.
+<section id="footage" class="footage" aria-labelledby="footage-title">
+  <div class="footage-pin">
+    <div class="footage-stage" id="footage-stage">
+      <p class="footage-kicker">
+        <span>Footage Drone</span>
+        <span>Autoplay · 01</span>
       </p>
-      <a class="footage-link" href="/footage-drone">
-        Buka halaman footage
-        <span aria-hidden="true">→</span>
-      </a>
+
+      <h2 class="footage-title" id="footage-title">
+        <span class="footage-row footage-row--satu">
+          <span class="footage-word">Panorama</span>
+          <span
+            class="footage-slot"
+            id="footage-slot"
+            aria-hidden="true"></span
+          >
+          <span class="footage-word">Pedesaan</span>
+        </span>
+        <span class="footage-row footage-row--dua">
+          <span class="footage-word">dengan</span>
+          <span class="footage-word">Sawah</span>
+        </span>
+      </h2>
+
+      <div class="footage-frame" id="footage-frame">
+        <iframe
+          id="footage-drone"
+          src={footageUrl}
+          title="Footage drone: panorama pedesaan dengan sawah"
+          loading="lazy"
+          allow="autoplay; fullscreen"
+          allowfullscreen></iframe>
+      </div>
+
+      <p class="footage-caption">
+        <span>Rekaman udara · Drone</span>
+        <span>Panorama pedesaan dengan sawah</span>
+      </p>
     </div>
   </div>
 </section>

@@ -35,6 +35,7 @@ const KEDALAMAN = 0.36;
 const FOKUS = 4.2;
 const YAW_DASAR = -0.4;
 const PITCH_DASAR = 0.14;
+const KECEPATAN_PUTAR = 0.55;
 
 // Palet disamakan dengan tema navy loading screen.
 const PALET = {
@@ -302,8 +303,28 @@ export function initLogo3D(canvas, { interaktif = true } = {}) {
         ctx.lineWidth = 0.6;
         ctx.stroke();
       } else {
-        ctx.fillStyle = keRgb(warnai(pal.sampingA, 0.5));
+        let minX = Infinity;
+        let minY = Infinity;
+        let maxX = -Infinity;
+        let maxY = -Infinity;
+        for (const p of item.proyeksi) {
+          if (p.x < minX) minX = p.x;
+          if (p.x > maxX) maxX = p.x;
+          if (p.y < minY) minY = p.y;
+          if (p.y > maxY) maxY = p.y;
+        }
+        const gradasi = ctx.createLinearGradient(minX, minY, maxX, maxY);
+        const kilau = 0.82 + 0.22 * item.terang;
+        gradasi.addColorStop(
+          0,
+          keRgb(warnai(pal.sampingA, 0.72 * kilau)),
+        );
+        gradasi.addColorStop(1, keRgb(warnai(pal.sampingB, 0.78 * kilau)));
+        ctx.fillStyle = gradasi;
         ctx.fill();
+        ctx.strokeStyle = gradasi;
+        ctx.lineWidth = 0.6;
+        ctx.stroke();
       }
     }
   }
@@ -319,9 +340,10 @@ export function initLogo3D(canvas, { interaktif = true } = {}) {
     waktuTerakhir = sekarang;
     waktu += dt;
 
-    const idleYaw = Math.sin(waktu * 0.8) * 0.1;
-    const idlePitch = Math.sin(waktu * 1.05 + 0.8) * 0.05;
-    const targetYaw = YAW_DASAR + idleYaw + (interaktif ? pointerYaw : 0);
+    // Logo berputar sendiri terus-menerus, dengan sedikit anggukan halus.
+    const idlePitch = Math.sin(waktu * 1.05 + 0.8) * 0.06;
+    const targetYaw =
+      YAW_DASAR + waktu * KECEPATAN_PUTAR + (interaktif ? pointerYaw : 0);
     const targetPitch =
       PITCH_DASAR + idlePitch + (interaktif ? pointerPitch : 0);
 

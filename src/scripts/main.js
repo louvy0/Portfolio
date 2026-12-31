@@ -2,6 +2,7 @@ import { initGlobe } from "./globe.js";
 import { initParticles } from "./particles.js";
 import { initLoader } from "./loader.js";
 import { initFloatingLogo } from "./floatingLogo.js";
+import { initFootage } from "./footage.js";
 
 const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -14,8 +15,11 @@ initGlobe();
 // Partikel debu halus di latar.
 initParticles();
 
-// Logo monogram 3D yang berpindah dari header ke bawah saat digulir.
+// Logo monogram 3D yang berputar dan berpindah ke pojok kanan saat digulir.
 initFloatingLogo();
+
+// Footage drone yang mengecil dan menyatu dengan judul saat digulir.
+initFootage();
 
 // Sesuaikan tinggi hero dengan tinggi header (yang bisa berubah saat menu membungkus).
 const header = document.querySelector("header");
@@ -69,7 +73,7 @@ if ("IntersectionObserver" in window) {
   });
   document
     .querySelectorAll(
-      "section h2, section article, section dl, section h2 + div:not(.grid)",
+      "section:not(#footage) h2, section:not(#footage) article, section:not(#footage) dl, section:not(#footage) h2 + div:not(.grid)",
     )
     .forEach((el) => {
       el.classList.add("muncul");
