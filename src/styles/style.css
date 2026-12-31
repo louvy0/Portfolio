@@ -1,24 +1,14 @@
 :root {
-  color-scheme: light dark;
-  --bg: #f7f9fc;
-  --text: #14213d;
-  --muted: #56627a;
-  --accent: #1f5eff;
-  --line: #d5deec;
-  --active: #16a36a;
-  --on-accent: #fff;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1726;
-    --text: #e8eef9;
-    --muted: #9aa8c0;
-    --accent: #6c95ff;
-    --line: #26344d;
-    --active: #3ccb8f;
-    --on-accent: #0f1726;
-  }
+  color-scheme: dark;
+  --bg-deep: #050a1c;
+  --bg: #0b1436;
+  --bg-glow: #172a6e;
+  --text: #f4f2ee;
+  --muted: #a4b4e0;
+  --accent: #6c95ff;
+  --line: #263457;
+  --active: #3ccb8f;
+  --on-accent: #050a1c;
 }
 
 * {
@@ -48,9 +38,9 @@ html.memuat {
   color: #f4f2ee;
   background: radial-gradient(
     70% 60% at 50% 50%,
-    #172a6e 0%,
-    #0b1436 52%,
-    #050a1c 100%
+    var(--bg-glow) 0%,
+    var(--bg) 52%,
+    var(--bg-deep) 100%
   );
   animation: loader-failsafe 0.5s ease 7s forwards;
   transition:
@@ -180,7 +170,7 @@ html.memuat {
 }
 
 body {
-  background: var(--bg);
+  background: var(--bg-deep);
   color: var(--text);
   font:
     400 1rem/1.6 "IBM Plex Sans",
@@ -206,18 +196,31 @@ a:focus-visible {
 
 .latar {
   position: fixed;
-  inset: -20vmax;
+  inset: 0;
   z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    70% 60% at 50% 50%,
+    var(--bg-glow) 0%,
+    var(--bg) 52%,
+    var(--bg-deep) 100%
+  );
+}
+
+.latar::before {
+  content: "";
+  position: absolute;
+  inset: -20vmax;
   pointer-events: none;
   background:
     radial-gradient(
       circle at 75% 28%,
-      color-mix(in srgb, var(--accent) 18%, transparent),
+      color-mix(in srgb, var(--accent) 16%, transparent),
       transparent 32%
     ),
     radial-gradient(
       circle at 25% 72%,
-      color-mix(in srgb, var(--active) 14%, transparent),
+      color-mix(in srgb, var(--active) 11%, transparent),
       transparent 32%
     );
 }
@@ -237,13 +240,7 @@ a:focus-visible {
   z-index: 60;
   pointer-events: none;
   background: url("/assets/grain.png") 0 0 / 160px 160px repeat;
-  opacity: 0.38;
-}
-
-@media (prefers-color-scheme: dark) {
-  .grain {
-    opacity: 0.5;
-  }
+  opacity: 0.4;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -336,8 +333,8 @@ nav a.aktif {
 }
 
 .hero {
-  --globe-line: 20 33 61;
-  --globe-accent: 31 94 255;
+  --globe-line: 242 237 228;
+  --globe-accent: 108 149 255;
   display: grid;
   align-items: center;
   width: 100vw;
@@ -346,12 +343,6 @@ nav a.aktif {
   min-height: calc(100vh - 4.5rem);
   min-height: calc(100svh - var(--header-h, 4.5rem));
   padding-block: 72px 64px;
-}
-@media (prefers-color-scheme: dark) {
-  .hero {
-    --globe-line: 242 237 228;
-    --globe-accent: 108 149 255;
-  }
 }
 .hero-copy {
   position: relative;
@@ -728,7 +719,7 @@ footer {
 
 /* Animasi */
 @media (prefers-reduced-motion: no-preference) {
-  .latar {
+  .latar::before {
     animation: apung 18s ease-in-out infinite alternate;
   }
 

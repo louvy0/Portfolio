@@ -1,5 +1,4 @@
 const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
-const skemaGelap = window.matchMedia("(prefers-color-scheme: dark)");
 
 // Monogram "MH" sebagai poligon 2D (sumbu y ke atas), lalu diekstrusi.
 const POLI_M = [
@@ -37,21 +36,13 @@ const FOKUS = 4.2;
 const YAW_DASAR = -0.4;
 const PITCH_DASAR = 0.14;
 
+// Palet disamakan dengan tema navy loading screen.
 const PALET = {
-  terang: {
-    depanA: [43, 107, 255],
-    depanB: [20, 164, 116],
-    sampingA: [21, 62, 190],
-    sampingB: [10, 116, 82],
-    kilau: "rgba(255, 255, 255, 0.58)",
-  },
-  gelap: {
-    depanA: [128, 168, 255],
-    depanB: [64, 208, 146],
-    sampingA: [36, 82, 205],
-    sampingB: [14, 126, 88],
-    kilau: "rgba(255, 255, 255, 0.72)",
-  },
+  depanA: [128, 168, 255],
+  depanB: [64, 208, 146],
+  sampingA: [36, 82, 205],
+  sampingB: [14, 126, 88],
+  kilau: "rgba(255, 255, 255, 0.72)",
 };
 
 const LAMPU = (() => {
@@ -164,8 +155,6 @@ export function initLogo3D(canvas, { interaktif = true } = {}) {
   let pointerYaw = 0;
   let pointerPitch = 0;
 
-  const paletAktif = () => PALET[skemaGelap.matches ? "gelap" : "terang"];
-
   function aturUkuran() {
     const kotak = canvas.getBoundingClientRect();
     if (!kotak.width || !kotak.height) return false;
@@ -196,7 +185,7 @@ export function initLogo3D(canvas, { interaktif = true } = {}) {
     const sinY = Math.sin(yaw);
     const cosX = Math.cos(pitch);
     const sinX = Math.sin(pitch);
-    const pal = paletAktif();
+    const pal = PALET;
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, lebar, tinggi);
@@ -373,10 +362,6 @@ export function initLogo3D(canvas, { interaktif = true } = {}) {
     }
   }
 
-  function padaUbahTema() {
-    if (!berjalan) render();
-  }
-
   function padaUbahVisibilitas() {
     if (document.hidden) berhenti();
     else if (!kurangiGerak.matches) mulai();
@@ -435,7 +420,6 @@ export function initLogo3D(canvas, { interaktif = true } = {}) {
   }
 
   kurangiGerak.addEventListener("change", padaUbahGerak);
-  skemaGelap.addEventListener("change", padaUbahTema);
   document.addEventListener("visibilitychange", padaUbahVisibilitas);
 
   if (interaktif) {
@@ -459,7 +443,6 @@ export function initLogo3D(canvas, { interaktif = true } = {}) {
       if (pengamat) pengamat.disconnect();
       if (padaResize) window.removeEventListener("resize", padaResize);
       kurangiGerak.removeEventListener("change", padaUbahGerak);
-      skemaGelap.removeEventListener("change", padaUbahTema);
       document.removeEventListener("visibilitychange", padaUbahVisibilitas);
       if (interaktif) {
         window.removeEventListener("pointermove", padaPointer);

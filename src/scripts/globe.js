@@ -284,7 +284,6 @@ export function initGlobe() {
 
   const hero = host.closest(".hero") || host;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const darkMode = window.matchMedia("(prefers-color-scheme: dark)");
 
   const projection = geoOrthographic().clipAngle(90).precision(0.35);
   const path = geoPath(projection, ctx);
@@ -544,7 +543,6 @@ export function initGlobe() {
     }
   };
   reducedMotion.addEventListener("change", onReducedChange);
-  darkMode.addEventListener("change", redraw);
 
   activeInstance?.dispose?.();
   activeInstance = {
@@ -554,7 +552,6 @@ export function initGlobe() {
       intersectionObserver.disconnect();
       document.removeEventListener("visibilitychange", onVisibility);
       reducedMotion.removeEventListener("change", onReducedChange);
-      darkMode.removeEventListener("change", redraw);
     },
   };
 }

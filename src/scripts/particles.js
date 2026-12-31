@@ -1,20 +1,13 @@
 const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
-const skemaGelap = window.matchMedia("(prefers-color-scheme: dark)");
 
 const UKURAN_SPRITE = 64;
 const RADIUS_POINTER = 150;
 
+// Warna partikel disamakan dengan tema navy loading screen.
 const PALET = {
-  terang: {
-    utama: "31, 94, 255",
-    aksen: "22, 163, 106",
-    lembut: "86, 98, 122",
-  },
-  gelap: {
-    utama: "232, 238, 249",
-    aksen: "108, 149, 255",
-    lembut: "154, 168, 192",
-  },
+  utama: "232, 238, 249",
+  aksen: "108, 149, 255",
+  lembut: "154, 168, 192",
 };
 
 function buatSprite(rgb, bokeh) {
@@ -43,14 +36,11 @@ function buatSprite(rgb, bokeh) {
 
 function buatSemuaSprite() {
   const hasil = {};
-  for (const [nama, warna] of Object.entries(PALET)) {
-    hasil[nama] = {};
-    for (const [keluarga, rgb] of Object.entries(warna)) {
-      hasil[nama][keluarga] = {
-        titik: buatSprite(rgb, false),
-        bokeh: buatSprite(rgb, true),
-      };
-    }
+  for (const [keluarga, rgb] of Object.entries(PALET)) {
+    hasil[keluarga] = {
+      titik: buatSprite(rgb, false),
+      bokeh: buatSprite(rgb, true),
+    };
   }
   return hasil;
 }
@@ -147,8 +137,6 @@ export function initParticles() {
     terakhir: 0,
   };
 
-  const paletAktif = () => (skemaGelap.matches ? "gelap" : "terang");
-
   function aturUkuran() {
     const lebarBaru = window.innerWidth;
     const tinggiBaru = window.innerHeight;
@@ -184,7 +172,7 @@ export function initParticles() {
     ctx.clearRect(0, 0, lebar, tinggi);
     ctx.globalAlpha = pudar;
 
-    const setWarna = sprite[paletAktif()];
+    const setWarna = sprite;
 
     for (const p of daftar) {
       if (pointerBerguna) {
