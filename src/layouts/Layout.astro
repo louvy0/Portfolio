@@ -41,13 +41,32 @@ const ogImageUrl = Astro.site
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <noscript><style>#page-loader { display: none !important; }</style></noscript>
   </head>
   <body>
+    <div id="page-loader" class="page-loader" aria-hidden="true">
+      <div class="page-loader__wash"></div>
+      <div class="page-loader__inner">
+        <div class="page-loader__logo">
+          <canvas id="loader-logo" class="page-loader__canvas"></canvas>
+        </div>
+        <p class="page-loader__brand">Miftahul Huda</p>
+      </div>
+      <div class="page-loader__meta">
+        <span class="page-loader__label">Memuat</span>
+        <span id="loader-count" class="page-loader__count">000</span>
+      </div>
+    </div>
     <div class="latar" aria-hidden="true"></div>
     <canvas id="particle-canvas" class="particles" aria-hidden="true"></canvas>
     <header>
       <div class="wrap bar">
-        <a href="#hero"><strong>Miftahul Huda</strong></a>
+        <a class="brand" href="#hero" aria-label="Miftahul Huda - Beranda">
+          <span class="brand-logo" aria-hidden="true">
+            <canvas id="brand-logo" class="brand-logo__canvas"></canvas>
+          </span>
+          <strong>Miftahul Huda</strong>
+        </a>
         <nav aria-label="Navigasi utama">
           <a href="#tentang">Tentang</a>
           <a href="#pengalaman">Pengalaman</a>

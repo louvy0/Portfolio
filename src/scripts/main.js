@@ -1,13 +1,21 @@
 import { initGlobe } from "./globe.js";
 import { initParticles } from "./particles.js";
+import { initLoader } from "./loader.js";
+import { initLogo3D } from "./logo3d.js";
 
 const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+// Loading screen sebelum halaman ditampilkan.
+initLoader();
 
 // Globe jaringan di hero.
 initGlobe();
 
 // Partikel debu halus di latar.
 initParticles();
+
+// Logo monogram 3D di header.
+initLogo3D(document.getElementById("brand-logo"));
 
 // Sesuaikan tinggi hero dengan tinggi header (yang bisa berubah saat menu membungkus).
 const header = document.querySelector("header");
