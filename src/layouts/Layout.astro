@@ -17,10 +17,13 @@ const canonicalUrl = Astro.site
 const ogImageUrl = Astro.site
   ? new URL("/assets/foto.jpg", Astro.site)
   : undefined;
+const beranda =
+  Astro.url.pathname === "/" || Astro.url.pathname === "/index.html";
+const dasar = beranda ? "" : "/";
 ---
 
 <!doctype html>
-<html lang="id">
+<html lang="id" class="memuat">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,11 +44,16 @@ const ogImageUrl = Astro.site
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <noscript><style>#page-loader { display: none !important; }</style></noscript>
+    <noscript>
+      <style>
+        #page-loader { display: none !important; }
+        html.memuat { overflow: auto !important; }
+        .floating-logo { opacity: 1 !important; }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="page-loader" class="page-loader" aria-hidden="true">
-      <div class="page-loader__wash"></div>
       <div class="page-loader__inner">
         <div class="page-loader__logo">
           <canvas id="loader-logo" class="page-loader__canvas"></canvas>
@@ -61,27 +69,45 @@ const ogImageUrl = Astro.site
     <canvas id="particle-canvas" class="particles" aria-hidden="true"></canvas>
     <header>
       <div class="wrap bar">
-        <a class="brand" href="#hero" aria-label="Miftahul Huda - Beranda">
-          <span class="brand-logo" aria-hidden="true">
-            <canvas id="brand-logo" class="brand-logo__canvas"></canvas>
-          </span>
+        <a
+          class="brand"
+          href={beranda ? "#hero" : "/"}
+          aria-label="Miftahul Huda - Beranda"
+        >
+          <span class="brand-logo" id="brand-logo" aria-hidden="true"></span>
           <strong>Miftahul Huda</strong>
         </a>
         <nav aria-label="Navigasi utama">
-          <a href="#tentang">Tentang</a>
-          <a href="#pengalaman">Pengalaman</a>
-          <a href="#proyek">Proyek</a>
-          <a href="#keahlian">Keahlian</a>
-          <a href="#kontak">Kontak</a>
+          <a href={`${dasar}#tentang`}>Tentang</a>
+          <a href={`${dasar}#pengalaman`}>Pengalaman</a>
+          <a href={`${dasar}#proyek`}>Proyek</a>
+          <a href={`${dasar}#keahlian`}>Keahlian</a>
+          <a href={`${dasar}#kontak`}>Kontak</a>
         </nav>
       </div>
     </header>
+
+    <a
+      class="floating-logo"
+      id="floating-logo"
+      href={beranda ? "#hero" : "/"}
+      aria-label="Miftahul Huda - Beranda"
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      <canvas
+        id="floating-logo-canvas"
+        class="floating-logo__canvas"
+        aria-hidden="true"></canvas>
+    </a>
 
     <main class="wrap">
       <slot />
     </main>
 
-    <footer class="wrap">© 2026 Miftahul Huda</footer>
+    <footer class="wrap">
+      <span>© 2026 Miftahul Huda</span>
+    </footer>
     <div class="grain" aria-hidden="true"></div>
     <script>
       import "../scripts/main.js";

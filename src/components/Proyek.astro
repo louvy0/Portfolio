@@ -31,13 +31,6 @@ const proyek = [
     teknologi: "Web framework",
     ikon: ikonKode,
   },
-  {
-    judul: "Footage Drone",
-    deskripsi: "Panorama Pedesaan dengan sawah.",
-    teknologi: "Drone",
-    embed: "https://drive.google.com/file/d/107svqBRLmhrp7hQpECHsa0QIkPmI7N8S/preview",
-    judulEmbed: "Footage drone: panorama sawah dan Batu Dinding",
-  },
 ];
 ---
 
@@ -46,22 +39,10 @@ const proyek = [
   <div class="grid">
     {
       proyek.map((item) => (
-        <article class={item.embed ? "lebar" : undefined}>
-          {item.embed ? (
-            <iframe
-              id="footage-drone"
-              class="gambar"
-              src={item.embed}
-              title={item.judulEmbed}
-              loading="lazy"
-              allow="autoplay; fullscreen"
-              allowfullscreen
-            />
-          ) : (
-            <svg class="ikon besar" viewBox="0 0 24 24" aria-hidden="true">
-              <path d={item.ikon} />
-            </svg>
-          )}
+        <article>
+          <svg class="ikon besar" viewBox="0 0 24 24" aria-hidden="true">
+            <path d={item.ikon} />
+          </svg>
           <h3>{item.judul}</h3>
           <p>{item.deskripsi}</p>
           <p class="teknologi">{item.teknologi}</p>

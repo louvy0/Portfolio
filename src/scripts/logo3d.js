@@ -156,11 +156,10 @@ export function initLogo3D(canvas, { interaktif = true } = {}) {
   let pointerPitch = 0;
 
   function aturUkuran() {
-    const kotak = canvas.getBoundingClientRect();
-    if (!kotak.width || !kotak.height) return false;
-
-    const lebarBaru = kotak.width;
-    const tinggiBaru = kotak.height;
+    // Ukuran layout (bukan hasil transform) agar kanvas tetap tajam saat diperkecil/diperbesar.
+    const lebarBaru = canvas.clientWidth;
+    const tinggiBaru = canvas.clientHeight;
+    if (!lebarBaru || !tinggiBaru) return false;
     const dprBaru = Math.min(2, window.devicePixelRatio || 1);
     const w = Math.max(1, Math.round(lebarBaru * dprBaru));
     const h = Math.max(1, Math.round(tinggiBaru * dprBaru));

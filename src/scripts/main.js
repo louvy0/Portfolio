@@ -1,7 +1,7 @@
 import { initGlobe } from "./globe.js";
 import { initParticles } from "./particles.js";
 import { initLoader } from "./loader.js";
-import { initLogo3D } from "./logo3d.js";
+import { initFloatingLogo } from "./floatingLogo.js";
 
 const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -14,8 +14,8 @@ initGlobe();
 // Partikel debu halus di latar.
 initParticles();
 
-// Logo monogram 3D di header.
-initLogo3D(document.getElementById("brand-logo"));
+// Logo monogram 3D yang berpindah dari header ke bawah saat digulir.
+initFloatingLogo();
 
 // Sesuaikan tinggi hero dengan tinggi header (yang bisa berubah saat menu membungkus).
 const header = document.querySelector("header");
@@ -77,33 +77,27 @@ if ("IntersectionObserver" in window) {
     });
 }
 
-// Memutar footage drone saat terlihat dan menghentikannya saat digulir pergi.
-const footageDrone = document.getElementById("footage-drone");
-if (footageDrone && "IntersectionObserver" in window) {
-  const previewSrc = footageDrone.src;
-  const autoplaySrc = new URL(previewSrc);
-  autoplaySrc.searchParams.set("autoplay", "1");
-  autoplaySrc.searchParams.set("mute", "1");
-  let sedangDiputar = false;
-
-  const pengamatFootage = new IntersectionObserver(([item]) => {
-    if (item.isIntersecting === sedangDiputar) return;
-    sedangDiputar = item.isIntersecting;
-    footageDrone.src = sedangDiputar ? autoplaySrc.toString() : previewSrc;
-  }, { threshold: 0.5 });
-  pengamatFootage.observe(footageDrone);
-}
-
 // Menandai menu sesuai bagian yang sedang dibaca.
 const menu = document.querySelectorAll("nav a");
+const idMenu = new Set(
+  [...menu]
+    .map((a) => (a.getAttribute("href") || "").split("#")[1])
+    .filter(Boolean),
+);
 function tandaiMenu() {
-  let aktif = "";
-  document.querySelectorAll("section").forEach((s) => {
-    if (s.getBoundingClientRect().top < window.innerHeight * 0.4)
-      aktif = "#" + s.id;
+  let aktif = null;
+  document.querySelectorAll("section[id]").forEach((s) => {
+    if (
+      s.getBoundingClientRect().top < window.innerHeight * 0.4 &&
+      idMenu.has(s.id)
+    )
+      aktif = s.id;
   });
   menu.forEach((a) =>
-    a.classList.toggle("aktif", a.getAttribute("href") === aktif),
+    a.classList.toggle(
+      "aktif",
+      (a.getAttribute("href") || "").split("#")[1] === aktif,
+    ),
   );
 }
 window.addEventListener("scroll", tandaiMenu, { passive: true });

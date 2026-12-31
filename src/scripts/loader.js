@@ -12,6 +12,7 @@ export function initLoader() {
 
   if (kurangiGerak.matches) {
     akar.classList.remove("memuat");
+    akar.classList.add("siap");
     loader.remove();
     return;
   }
@@ -61,13 +62,38 @@ export function initLoader() {
     if (idFrame) cancelAnimationFrame(idFrame);
     idFrame = 0;
     tampilkan(100);
+
+    // Terbangkan logo loader menuju posisi logo di header agar transisinya menyatu.
+    const logoLoader = loader.querySelector(".page-loader__logo");
+    const tujuan = document.getElementById("brand-logo");
+    if (logoLoader && tujuan) {
+      const asal = logoLoader.getBoundingClientRect();
+      const target = tujuan.getBoundingClientRect();
+      if (asal.width > 0 && target.width > 0) {
+        const dx = target.left + target.width / 2 - (asal.left + asal.width / 2);
+        const dy = target.top + target.height / 2 - (asal.top + asal.height / 2);
+        loader.style.setProperty("--fly-x", `${dx.toFixed(2)}px`);
+        loader.style.setProperty("--fly-y", `${dy.toFixed(2)}px`);
+        loader.style.setProperty(
+          "--fly-scale",
+          (target.width / asal.width).toFixed(4),
+        );
+      }
+    }
+
     akar.classList.remove("memuat");
+    akar.classList.add("siap");
     loader.classList.add("selesai");
     window.setTimeout(() => {
       logo?.hancurkan();
       loader.remove();
-    }, 1050);
+    }, 1150);
   }
+
+  // Jaring pengaman bila animasi CSS failsafe selesai lebih dulu.
+  loader.addEventListener("animationend", (e) => {
+    if (e.animationName === "loader-failsafe") bereskan();
+  });
 
   function langkah(sekarang) {
     if (selesai) return;
