@@ -1,9 +1,13 @@
 import { initGlobe } from "./globe.js";
+import { initParticles } from "./particles.js";
 
 const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // Globe jaringan di hero.
 initGlobe();
+
+// Partikel debu halus di latar.
+initParticles();
 
 // Sesuaikan tinggi hero dengan tinggi header (yang bisa berubah saat menu membungkus).
 const header = document.querySelector("header");
