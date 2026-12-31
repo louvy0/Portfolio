@@ -1,5 +1,5 @@
-// Footage drone memutar otomatis di tengah layar, lalu mengecil masuk ke
-// sela-sela judul saat halaman digulir ke bawah.
+// Footage drone: video hanya dimuat dan diputar saat bagian footage benar-benar
+// terlihat di layar, lalu mengecil masuk ke sela-sela judul saat digulir.
 export function initFootage() {
   const section = document.getElementById("footage");
   const stage = document.getElementById("footage-stage");
@@ -7,6 +7,7 @@ export function initFootage() {
   const frame = document.getElementById("footage-frame");
   const slot = document.getElementById("footage-slot");
   const title = document.getElementById("footage-title");
+  const iframe = document.getElementById("footage-drone");
   if (!section || !stage || !pin || !frame || !slot || !title) return;
 
   const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -57,7 +58,7 @@ export function initFootage() {
   function hitungProgres() {
     if (kurangiGerak.matches) return 1;
     const kotak = section.getBoundingClientRect();
-    const atas = header ? header.offsetHeight : 0;
+    const atas = header ? header.getBoundingClientRect().bottom : 0;
     const jarak = section.offsetHeight - pin.offsetHeight;
     if (jarak <= 0) return 1;
     const p = (atas - kotak.top) / jarak;
@@ -106,5 +107,71 @@ export function initFootage() {
     pengamat.observe(stage);
     pengamat.observe(title);
     if (header) pengamat.observe(header);
+  }
+
+  // Putar video hanya saat bagian footage berada di layar. Saat pengguna
+  // menggulir menjauh atau berpindah tab, iframe diarahkan ke about:blank agar
+  // video benar-benar berhenti, lalu dimuat lagi ketika terlihat kembali.
+  if (iframe) {
+    const sumber = iframe.dataset.src || "";
+    let rasio = 0;
+    let tampil = false;
+
+    const mulaiPutar = () => {
+      if (!sumber || tampil) return;
+      tampil = true;
+      frame.dataset.video = "aktif";
+      iframe.src = sumber;
+    };
+
+    const hentikanPutar = () => {
+      if (!tampil) return;
+      tampil = false;
+      delete frame.dataset.video;
+      if (iframe.getAttribute("src") !== "about:blank") {
+        iframe.src = "about:blank";
+      }
+    };
+
+    const perbaruiPutar = () => {
+      if (document.hidden) {
+        hentikanPutar();
+        return;
+      }
+      if (!tampil && rasio >= 0.35) {
+        mulaiPutar();
+      } else if (tampil && rasio < 0.12) {
+        hentikanPutar();
+      }
+    };
+
+    if ("IntersectionObserver" in window) {
+      const pengamatVideo = new IntersectionObserver(
+        (daftar) => {
+          const entri = daftar[daftar.length - 1];
+          rasio = entri.intersectionRatio;
+          perbaruiPutar();
+        },
+        { threshold: [0, 0.12, 0.35, 0.6] },
+      );
+      pengamatVideo.observe(pin);
+    } else {
+      const cek = () => {
+        const kotak = pin.getBoundingClientRect();
+        const tinggi =
+          window.innerHeight || document.documentElement.clientHeight;
+        const terlihat = Math.max(
+          0,
+          Math.min(kotak.bottom, tinggi) - Math.max(kotak.top, 0),
+        );
+        rasio = kotak.height > 0 ? terlihat / kotak.height : 0;
+        perbaruiPutar();
+      };
+      window.addEventListener("scroll", cek, { passive: true });
+      window.addEventListener("resize", cek);
+      cek();
+    }
+
+    document.addEventListener("visibilitychange", perbaruiPutar);
   }
 }
