@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="Ilustrasi sampul footage drone">
+  <defs>
+    <linearGradient id="langit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071026" />
+      <stop offset="0.52" stop-color="#0c1c44" />
+      <stop offset="1" stop-color="#07152b" />
+    </linearGradient>
+    <radialGradient id="cahaya" cx="0.78" cy="0.18" r="0.55">
+      <stop offset="0" stop-color="#6c95ff" stop-opacity="0.4" />
+      <stop offset="0.45" stop-color="#3ccb8f" stop-opacity="0.12" />
+      <stop offset="1" stop-color="#050a1c" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="sawahA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f9c82" stop-opacity="0.62" />
+      <stop offset="1" stop-color="#163c62" stop-opacity="0.5" />
+    </linearGradient>
+    <linearGradient id="sawahB" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#14305c" stop-opacity="0.7" />
+      <stop offset="1" stop-color="#2ca785" stop-opacity="0.42" />
+    </linearGradient>
+    <linearGradient id="sorot" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9fe8cf" stop-opacity="0.3" />
+      <stop offset="1" stop-color="#6c95ff" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#langit)" />
+  <rect width="1600" height="900" fill="url(#cahaya)" />
+
+  <!-- Terasering sawah bergaya abstrak -->
+  <path d="M-80 90 C 330 30 720 190 1180 130 C 1380 104 1520 96 1680 130 L1680 340 C 1410 290 1220 332 1000 300 C 620 246 310 336 -80 300 Z" fill="url(#sawahA)" />
+  <path d="M-80 270 C 300 330 640 230 1000 288 C 1260 330 1460 270 1680 250 L1680 470 C 1400 498 1160 520 900 470 C 560 404 250 492 -80 440 Z" fill="url(#sawahB)" />
+  <path d="M-80 420 C 250 488 560 404 900 466 C 1160 514 1420 494 1680 466 L1680 680 C 1320 720 1080 638 820 640 C 520 642 240 716 -80 640 Z" fill="url(#sawahA)" opacity="0.86" />
+  <path d="M-80 630 C 240 704 530 628 820 640 C 1100 652 1340 720 1680 676 L1680 920 L-80 920 Z" fill="#0b1b3d" />
+  <path d="M-80 690 C 300 760 600 690 900 712 C 1200 734 1410 790 1680 760 L1680 940 L-80 940 Z" fill="url(#sawahB)" opacity="0.55" />
+
+  <!-- Garis kontur halus -->
+  <g fill="none" stroke="#acf0d7" stroke-opacity="0.22" stroke-width="2">
+    <path d="M-80 130 C 330 72 720 228 1180 170 C 1380 144 1520 136 1680 170" />
+    <path d="M-80 208 C 320 148 700 290 1120 226 C 1360 190 1520 196 1680 218" />
+    <path d="M-80 318 C 300 372 640 272 1000 330 C 1260 372 1460 312 1680 292" />
+    <path d="M-80 386 C 280 438 600 360 900 400 C 1200 440 1440 424 1680 406" />
+    <path d="M-80 468 C 250 530 560 446 900 508 C 1160 556 1420 536 1680 508" />
+    <path d="M-80 566 C 240 620 540 560 840 582 C 1120 602 1400 634 1680 604" />
+    <path d="M-80 704 C 260 770 560 700 840 720 C 1140 742 1400 790 1680 768" />
+  </g>
+
+  <ellipse cx="800" cy="430" rx="420" ry="190" fill="url(#sorot)" opacity="0.55" />
+
+  <!-- Bidikan drone: tanda bidik dan ikon quadcopter -->
+  <g fill="none" stroke="#f4f2ee" stroke-linecap="round">
+    <path d="M710 250 h-44 v44 M890 250 h44 v44 M710 610 h-44 v-44 M890 610 h44 v-44" stroke-opacity="0.68" stroke-width="4" />
+    <g stroke-opacity="0.9" stroke-width="5">
+      <path d="M748 430 h44 M804 430 h44 M800 382 v40 M800 438 v40" />
+      <circle cx="738" cy="400" r="24" />
+      <circle cx="862" cy="400" r="24" />
+      <circle cx="738" cy="460" r="24" />
+      <circle cx="862" cy="460" r="24" />
+    </g>
+    <rect x="778" y="408" width="44" height="44" rx="13" fill="#f4f2ee" fill-opacity="0.92" stroke="none" />
+    <circle cx="800" cy="430" r="9" fill="#0b1b3d" stroke="none" />
+  </g>
+
+  <!-- Penanda sudut bidik -->
+  <g fill="none" stroke="#f4f2ee" stroke-opacity="0.35" stroke-width="2">
+    <path d="M78 74 h52 M78 74 v52 M1522 74 h-52 M1522 74 v52 M78 826 h52 M78 826 v-52 M1522 826 h-52 M1522 826 v-52" />
+  </g>
+</svg>

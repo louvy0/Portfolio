@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg { fill: #f7f9fc; }
+    .line { stroke: #94a8cc; stroke-width: 4; stroke-linecap: round; fill: none; }
+    .node { fill: #1f5eff; }
+    .dot { fill: #16a36a; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0f1726; }
+      .line { stroke: #3a4e73; }
+      .node { fill: #6c95ff; }
+      .dot { fill: #3ccb8f; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="14" />
+  <path class="line" d="M16 44L30 20L48 22L44 44Z" />
+  <circle class="node" cx="16" cy="44" r="6" />
+  <circle class="node" cx="30" cy="20" r="6" />
+  <circle class="node" cx="48" cy="22" r="6" />
+  <circle class="dot" cx="44" cy="44" r="6" />
+</svg>
