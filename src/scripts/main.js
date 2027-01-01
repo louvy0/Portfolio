@@ -4,8 +4,12 @@ import { initLoader } from "./loader.js";
 import { initFloatingLogo } from "./floatingLogo.js";
 import { initFootage } from "./footage.js";
 import { initGaleri } from "./galeri.js";
+import { initMenu } from "./menu.js";
 
 const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+// Panel menu layar penuh yang tersinkron dengan tombol menu di navbar.
+initMenu();
 
 // Logo monogram 3D: satu kanvas yang sama dipakai dari loading screen, header,
 // lalu berpindah ke pojok kanan bawah saat halaman digulir.

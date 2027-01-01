@@ -3,16 +3,42 @@ import { initLogo3D } from "./logo3d.js";
 // Satu kanvas logo 3D dipakai untuk seluruh perjalanan: tengah loading screen,
 // header, lalu pojok kanan bawah. Perpindahan memakai lintasan melengkung dengan
 // easing lembut agar tidak ada lompatan atau crossfade yang terlihat.
-const DURASI_PINDAH = 1150;
-const AMBANG_BAWAH = 0.22;
+const DURASI_PINDAH = 900;
+const AMBANG_BAWAH = 0.18;
+const AMBANG_JEDA = 34;
 
 function batasi(nilai, min, maks) {
   return Math.max(min, Math.min(maks, nilai));
 }
 
-function easingHalus(t) {
-  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+// Samakan kurva gerak logo dengan transisi CSS navbar.
+function buatEasing(x1, y1, x2, y2) {
+  const cx = 3 * x1;
+  const bx = 3 * (x2 - x1) - cx;
+  const ax = 1 - cx - bx;
+  const cy = 3 * y1;
+  const by = 3 * (y2 - y1) - cy;
+  const ay = 1 - cy - by;
+  const sampelX = (t) => ((ax * t + bx) * t + cx) * t;
+  const sampelY = (t) => ((ay * t + by) * t + cy) * t;
+  const turunanX = (t) => (3 * ax * t + 2 * bx) * t + cx;
+
+  return (x) => {
+    if (x <= 0) return 0;
+    if (x >= 1) return 1;
+    let t = x;
+    for (let i = 0; i < 8; i++) {
+      const selisih = sampelX(t) - x;
+      if (Math.abs(selisih) < 1e-5) break;
+      const miring = turunanX(t);
+      if (Math.abs(miring) < 1e-6) break;
+      t -= selisih / miring;
+    }
+    return sampelY(batasi(t, 0, 1));
+  };
 }
+
+const easingHalus = buatEasing(0.22, 1, 0.36, 1);
 
 export function initFloatingLogo() {
   const host = document.getElementById("floating-logo");
@@ -141,9 +167,25 @@ export function initFloatingLogo() {
     idAnim = requestAnimationFrame(langkah);
   }
 
+  // Saat kembali ke header, ukur dulu posisi akhir placeholder logo pada state
+  // atas. Pengukuran dilakukan tanpa transisi agar target tidak tertukar dengan
+  // posisi pil yang sedang mengecil.
+  function targetHeader() {
+    if (!header || !header.classList.contains("logo-lepas")) {
+      return targetMode("header");
+    }
+    header.classList.add("nav-ukur");
+    header.classList.remove("logo-lepas");
+    const target = targetMode("header");
+    header.classList.add("logo-lepas");
+    void header.offsetWidth;
+    header.classList.remove("nav-ukur");
+    return target;
+  }
+
   function aturMode(m, { animasi = true, durasi = DURASI_PINDAH } = {}) {
     if (!m) return;
-    const target = targetMode(m);
+    const target = m === "header" ? targetHeader() : targetMode(m);
     if (!target) return;
 
     mode = m;
@@ -190,13 +232,30 @@ export function initFloatingLogo() {
   }
 
   function perbarui(animasi = true) {
+    if (header) {
+      header.classList.toggle("tergulir", window.scrollY > 8);
+    }
     if (mode === "loader") return;
-    const ingin = window.scrollY > ambang() ? "dock" : "header";
+
+    // Hysteresis di sekitar ambang supaya pil tidak berkedip saat scroll
+    // berhenti tepat di batas atau memantul sedikit.
+    const batas = ambang();
+    const ingin =
+      mode === "dock"
+        ? window.scrollY > batas - AMBANG_JEDA
+          ? "dock"
+          : "header"
+        : window.scrollY > batas + AMBANG_JEDA
+          ? "dock"
+          : "header";
     if (ingin !== mode) aturMode(ingin, { animasi });
   }
 
   function lepasLoader(durasi = DURASI_PINDAH) {
     if (mode !== "loader") return;
+    if (header) {
+      header.classList.toggle("tergulir", window.scrollY > 8);
+    }
     const tujuan = window.scrollY > ambang() ? "dock" : "header";
     aturMode(tujuan, { animasi: true, durasi });
   }
@@ -214,6 +273,9 @@ export function initFloatingLogo() {
         : "header",
     { animasi: false },
   );
+  if (header) {
+    header.classList.toggle("tergulir", window.scrollY > 8);
+  }
   siapTampil = true;
   requestAnimationFrame(() => host.classList.add("tampil"));
 

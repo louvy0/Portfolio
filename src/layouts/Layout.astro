@@ -20,6 +20,13 @@ const ogImageUrl = Astro.site
 const beranda =
   Astro.url.pathname === "/" || Astro.url.pathname === "/index.html";
 const dasar = beranda ? "" : "/";
+const tautanMenu = [
+  { id: "tentang", label: "Tentang" },
+  { id: "pengalaman", label: "Pengalaman" },
+  { id: "proyek", label: "Proyek" },
+  { id: "keahlian", label: "Keahlian" },
+  { id: "kontak", label: "Kontak" },
+];
 ---
 
 <!doctype html>
@@ -65,8 +72,8 @@ const dasar = beranda ? "" : "/";
     </div>
     <div class="latar" aria-hidden="true"></div>
     <canvas id="particle-canvas" class="particles" aria-hidden="true"></canvas>
-    <header>
-      <div class="wrap bar">
+    <header id="site-header">
+      <div class="bar">
         <a
           class="brand"
           href={beranda ? "#hero" : "/"}
@@ -75,15 +82,73 @@ const dasar = beranda ? "" : "/";
           <span class="brand-logo" id="brand-logo" aria-hidden="true"></span>
           <strong>Miftahul Huda</strong>
         </a>
-        <nav aria-label="Navigasi utama">
-          <a href={`${dasar}#tentang`}>Tentang</a>
-          <a href={`${dasar}#pengalaman`}>Pengalaman</a>
-          <a href={`${dasar}#proyek`}>Proyek</a>
-          <a href={`${dasar}#keahlian`}>Keahlian</a>
-          <a href={`${dasar}#kontak`}>Kontak</a>
+
+        <nav class="nav-utama" aria-label="Navigasi utama">
+          {
+            tautanMenu.map((item) => (
+              <a href={`${dasar}#${item.id}`}>{item.label}</a>
+            ))
+          }
         </nav>
+
+        <button
+          class="menu-toggle"
+          id="tombol-menu"
+          type="button"
+          aria-label="Buka menu"
+          aria-controls="menu-panel"
+          aria-expanded="false"
+        >
+          <span class="menu-toggle__ikon" aria-hidden="true"></span>
+          <span class="menu-toggle__teks">Menu</span>
+        </button>
+
+        <a class="nav-cta" href={`${dasar}#kontak`}>
+          <span class="cta-panjang">Hubungi Saya</span>
+          <span class="cta-pendek" aria-hidden="true">Kontak</span>
+        </a>
       </div>
     </header>
+
+    <div
+      class="menu-panel"
+      id="menu-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="menu-panel-judul"
+      aria-hidden="true"
+      inert
+    >
+      <div class="menu-panel__inner">
+        <div class="menu-panel__top">
+          <p class="menu-panel__brand" id="menu-panel-judul">Navigasi</p>
+          <button class="menu-panel__tutup" id="tutup-menu" type="button">
+            <span>Tutup</span>
+            <span class="menu-panel__x" aria-hidden="true"></span>
+          </button>
+        </div>
+
+        <div class="menu-panel__body">
+          <nav class="menu-panel__nav" aria-label="Navigasi menu">
+            {
+              tautanMenu.map((item, i) => (
+                <a href={`${dasar}#${item.id}`} style={`--i:${i}`}>
+                  <span class="menu-panel__nomor">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span class="menu-panel__label">{item.label}</span>
+                </a>
+              ))
+            }
+          </nav>
+        </div>
+
+        <div class="menu-panel__kaki">
+          <span>Network Engineer · IT Support</span>
+          <a href="mailto:miftahulh654@gmail.com">miftahulh654@gmail.com</a>
+        </div>
+      </div>
+    </div>
 
     <a
       class="floating-logo"
